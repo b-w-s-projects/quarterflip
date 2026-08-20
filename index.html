@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<title>Quarter Flip</title>
+<meta name="description" content="Flip a virtual quarter. Fair 50/50, every time." />
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Quarter Flip" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <header class="masthead">
+      <h1>Quarter Flip</h1>
+      <p class="tagline">Tap the coin</p>
+    </header>
+
+    <div class="coin-area">
+      <div class="shadow" id="shadow" aria-hidden="true"></div>
+      <div class="toss" id="toss">
+        <button class="coin" id="coin" type="button" aria-label="Flip the quarter">
+
+          <!-- ============ HEADS ============ -->
+          <span class="face face--heads">
+            <svg viewBox="0 0 200 200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <defs>
+                <radialGradient id="hMetal" cx="34%" cy="26%" r="88%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="32%" stop-color="#e2e6eb"/>
+                  <stop offset="68%" stop-color="#adb5bf"/>
+                  <stop offset="100%" stop-color="#78818d"/>
+                </radialGradient>
+                <linearGradient id="hSheen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity=".55"/>
+                  <stop offset="46%" stop-color="#ffffff" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity=".2"/>
+                </linearGradient>
+                <path id="hArcTop" d="M27 100A73 73 0 0 1 173 100" fill="none"/>
+                <path id="hArcBot" d="M32 100A68 68 0 0 0 168 100" fill="none"/>
+              </defs>
+
+              <circle cx="100" cy="100" r="100" fill="url(#hMetal)"/>
+              <circle cx="100" cy="100" r="100" fill="url(#hSheen)"/>
+              <circle cx="100" cy="100" r="90" class="rim-outer"/>
+              <circle cx="100" cy="100" r="86" class="rim-inner"/>
+
+              <g class="relief">
+                <!-- queue (tied hair) sits behind the head -->
+                <path class="relief-queue" d="M128 93c12 1 21 10 21 21 0 8-5 13-11 14-3 0-5-3-3-5 4-5 5-10 3-15-2-6-7-10-13-11-4-1-4-4 3-4z"/>
+                <!-- left-facing profile bust -->
+                <path class="relief-fill" d="M105 46C126 46 142 64 143 86C144 99 140 110 136 119C134 124 133 128 134 133C135 136 136 139 137 142L102 142C102 137 101 133 100 130C99 126 95 124 91 122C87 120 84 118 83 115C82 112 81 110 79 108C77 107 71 107 69 105C66 102 72 97 75 93C78 89 80 86 79 82C78 77 80 74 82 70C85 60 91 50 105 46Z"/>
+                <!-- hair mass over the crown -->
+                <path class="relief-hair" d="M105 46C126 46 142 64 143 86C143 93 142 99 140 105C138 92 133 80 123 72C112 63 97 61 85 67C82 69 80 72 79 76C81 66 89 52 105 46Z"/>
+              </g>
+
+              <text class="legend">
+                <textPath href="#hArcTop" xlink:href="#hArcTop" startOffset="50%" text-anchor="middle">LIBERTY</textPath>
+              </text>
+              <text class="legend legend--sm">
+                <textPath href="#hArcBot" xlink:href="#hArcBot" startOffset="50%" text-anchor="middle">IN GOD WE TRUST</textPath>
+              </text>
+            </svg>
+            <span class="sr-only">Heads</span>
+          </span>
+
+          <!-- ============ TAILS ============ -->
+          <span class="face face--tails">
+            <svg viewBox="0 0 200 200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <defs>
+                <radialGradient id="tMetal" cx="34%" cy="26%" r="88%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="32%" stop-color="#e0e4ea"/>
+                  <stop offset="68%" stop-color="#a9b1bc"/>
+                  <stop offset="100%" stop-color="#737c88"/>
+                </radialGradient>
+                <linearGradient id="tSheen" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/>
+                  <stop offset="46%" stop-color="#ffffff" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity=".18"/>
+                </linearGradient>
+                <path id="tArcTop" d="M27 100A73 73 0 0 1 173 100" fill="none"/>
+                <path id="tArcBot" d="M32 100A68 68 0 0 0 168 100" fill="none"/>
+
+                <!-- one wing, mirrored for the other side -->
+                <g id="wing" transform="rotate(-17 104 97)">
+                  <path class="relief-fill" d="M104 86c14-7 34-10 51-4 6 2 6 9-1 11-13 4-27 6-38 10 9 1 22 3 31 8 6 3 3 10-4 9-14-2-30-2-40 2z"/>
+                </g>
+              </defs>
+
+              <circle cx="100" cy="100" r="100" fill="url(#tMetal)"/>
+              <circle cx="100" cy="100" r="100" fill="url(#tSheen)"/>
+              <circle cx="100" cy="100" r="90" class="rim-outer"/>
+              <circle cx="100" cy="100" r="86" class="rim-inner"/>
+
+              <g class="relief">
+                <!-- wings -->
+                <use href="#wing" xlink:href="#wing"/>
+                <use href="#wing" xlink:href="#wing" transform="translate(200,0) scale(-1,1)"/>
+                <!-- tail feathers -->
+                <path class="relief-fill" d="M91 124h18l7 26c-3 4-29 4-32 0z"/>
+                <path class="relief-line" d="M100 130v18M94 131l-2 17M106 131l2 17"/>
+                <!-- body + neck + head -->
+                <path class="relief-fill" d="M94 74h12c3 17 4 32 3 52H91c-1-20 0-35 3-52z"/>
+                <ellipse class="relief-fill" cx="101" cy="63" rx="9" ry="8"/>
+                <path class="relief-fill" d="M93 60l-13 3 9 3 5 2z"/>
+                <!-- shield on the breast -->
+                <path class="relief-shield" d="M87 90h26v16c0 11-10 17-13 19-3-2-13-8-13-19z"/>
+                <path class="relief-stripe" d="M95 98v23M100 98v25M106 98v23M87 98h26"/>
+              </g>
+
+              <text class="legend legend--sm">
+                <textPath href="#tArcTop" xlink:href="#tArcTop" startOffset="50%" text-anchor="middle">UNITED STATES OF AMERICA</textPath>
+              </text>
+              <text class="legend legend--sm">
+                <textPath href="#tArcBot" xlink:href="#tArcBot" startOffset="50%" text-anchor="middle">QUARTER DOLLAR</textPath>
+              </text>
+            </svg>
+            <span class="sr-only">Tails</span>
+          </span>
+
+        </button>
+      </div>
+    </div>
+
+    <div class="readout">
+      <p class="result" id="result" role="status" aria-live="polite">Ready</p>
+    </div>
+
+    <button class="flip-btn" id="flipBtn" type="button">Flip</button>
+
+    <footer class="foot"><span>Fair 50/50 &middot; nothing saved</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

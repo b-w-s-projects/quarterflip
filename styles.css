@@ -1,0 +1,309 @@
+/* ---------- tokens ---------- */
+:root {
+  --bg: #f4f5f7;
+  --bg-glow: rgba(255, 255, 255, .9);
+  --ink: #10151c;
+  --ink-soft: rgba(16, 21, 28, .52);
+  --ink-faint: rgba(16, 21, 28, .34);
+  --btn-bg: #10151c;
+  --btn-ink: #ffffff;
+  --btn-press: rgba(16, 21, 28, .82);
+  --shadow-color: rgba(16, 21, 28, .22);
+  --edge: #8c949f;
+  --edge-dark: #5f6874;
+  --engrave: rgba(60, 68, 78, .72);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --bg-glow: rgba(120, 140, 170, .18);
+    --ink: #eef2f7;
+    --ink-soft: rgba(238, 242, 247, .56);
+    --ink-faint: rgba(238, 242, 247, .32);
+    --btn-bg: #eef2f7;
+    --btn-ink: #0d1117;
+    --btn-press: rgba(238, 242, 247, .84);
+    --shadow-color: rgba(0, 0, 0, .55);
+  }
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--bg);
+  background-image: radial-gradient(120% 78% at 50% 12%, var(--bg-glow) 0%, transparent 62%);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.stage {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(10px, 3vh, 26px);
+  padding:
+    calc(env(safe-area-inset-top) + clamp(20px, 5vh, 44px))
+    clamp(20px, 6vw, 40px)
+    calc(env(safe-area-inset-bottom) + clamp(18px, 4vh, 36px));
+}
+
+/* ---------- masthead ---------- */
+.masthead { text-align: center; }
+
+.masthead h1 {
+  margin: 0;
+  font-size: clamp(21px, 5.4vw, 27px);
+  font-weight: 640;
+  letter-spacing: -0.022em;
+}
+
+.tagline {
+  margin: 6px 0 0;
+  font-size: clamp(13px, 3.4vw, 15px);
+  color: var(--ink-faint);
+  letter-spacing: .012em;
+}
+
+/* ---------- coin ---------- */
+.coin-area {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  perspective: 1100px;
+  perspective-origin: 50% 46%;
+}
+
+.shadow {
+  position: absolute;
+  bottom: -6%;
+  width: min(54vw, 236px);
+  height: min(10vw, 38px);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, var(--shadow-color) 0%, transparent 72%);
+  filter: blur(2px);
+  will-change: transform, opacity;
+}
+
+.toss {
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.coin {
+  --size: min(72vw, 320px);
+  position: relative;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 1.55s cubic-bezier(.16, .72, .16, 1);
+  will-change: transform;
+}
+
+.coin:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 10px;
+}
+
+.coin::before {
+  /* milled edge peeking out during rotation */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--edge-dark) 0 2px,
+    var(--edge) 2px 4px
+  );
+  transform: translateZ(-3px);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 26px var(--shadow-color);
+}
+
+.face--heads { transform: rotateX(0deg) translateZ(3px); }
+.face--tails { transform: rotateX(180deg) translateZ(3px); }
+
+.face svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.legend {
+  font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 620;
+  letter-spacing: .16em;
+  fill: var(--engrave);
+}
+
+.legend--sm { font-size: 9px; letter-spacing: .12em; }
+
+.rim-outer {
+  fill: none;
+  stroke: #6f7884;
+  stroke-opacity: .5;
+  stroke-width: 1.6;
+}
+
+.rim-inner {
+  fill: none;
+  stroke: #ffffff;
+  stroke-opacity: .45;
+  stroke-width: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- readout ---------- */
+.readout {
+  min-height: clamp(46px, 11vw, 60px);
+  display: grid;
+  place-items: center;
+}
+
+.result {
+  margin: 0;
+  font-size: clamp(30px, 9.4vw, 46px);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.result[data-state="idle"] {
+  font-size: clamp(15px, 4vw, 18px);
+  font-weight: 520;
+  letter-spacing: .01em;
+  color: var(--ink-faint);
+}
+
+.result[data-state="flipping"] {
+  opacity: .3;
+  transform: translateY(3px);
+}
+
+.result[data-state="landed"] {
+  animation: pop .34s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(9px) scale(.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- button ---------- */
+.flip-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font: inherit;
+  font-size: clamp(16px, 4.2vw, 18px);
+  font-weight: 600;
+  letter-spacing: .005em;
+  padding: 15px 0;
+  width: min(100%, 320px);
+  cursor: pointer;
+  transition: transform .13s ease, opacity .18s ease, background .18s ease;
+}
+
+.flip-btn:active { transform: scale(.975); background: var(--btn-press); }
+.flip-btn:disabled { opacity: .42; cursor: default; transform: none; }
+.flip-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- footer ---------- */
+.foot {
+  font-size: clamp(11px, 3vw, 12.5px);
+  color: var(--ink-faint);
+  letter-spacing: .02em;
+}
+
+/* ---------- motion prefs ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .coin { transition-duration: .28s; }
+  .result[data-state="landed"] { animation-duration: .01ms; }
+}
+
+/* ---------- coin relief ---------- */
+.relief-fill {
+  fill: #6e7783;
+  fill-opacity: .88;
+  stroke: #58616d;
+  stroke-opacity: .5;
+  stroke-width: 1.4;
+}
+
+.relief-hair {
+  fill: #5f6874;
+  fill-opacity: .55;
+}
+
+.relief-queue {
+  fill: #6e7783;
+  fill-opacity: .8;
+}
+
+.relief-line {
+  fill: none;
+  stroke: #4f5865;
+  stroke-opacity: .38;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+
+.relief-shield {
+  fill: #4d5663;
+  fill-opacity: .62;
+}
+
+.relief-stripe {
+  fill: none;
+  stroke: #cfd5dc;
+  stroke-opacity: .5;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}

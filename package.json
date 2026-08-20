@@ -1,0 +1,11 @@
+{
+  "name": "quarterflip",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flip a virtual quarter. Fair 50/50, every time.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "icons": "python3 tools/make_icons.py"
+  },
+  "license": "MIT"
+}
