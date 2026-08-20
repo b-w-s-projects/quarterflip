@@ -42,12 +42,13 @@ No build step and no dependencies — it is plain HTML, CSS, and one script.
 
 ## Deploying
 
-The repo is a static site — any host works.
+Static site, no build step. Two hosts are live and both redeploy on every push
+to `main`:
 
-- **Vercel:** import the repo at [vercel.com/new](https://vercel.com/new). No
-  framework, no build command, output directory `.`. `vercel.json` sets the
-  manifest content type and icon caching.
-- **GitHub Pages:** `.github/workflows/pages.yml` publishes `main` automatically.
+- **Vercel** — https://quarterflip.vercel.app (project `quarterflip`, linked to
+  this repo). `vercel.json` sets the manifest content type and icon caching.
+- **GitHub Pages** — https://b-w-s-projects.github.io/quarterflip/, published by
+  `.github/workflows/pages.yml`, which runs `npm test` before it deploys.
 
 ## License
 
