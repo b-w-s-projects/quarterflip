@@ -307,3 +307,11 @@ body {
   stroke-width: 1.4;
   stroke-linecap: round;
 }
+
+.relief-ribbon {
+  fill: #4d5663;
+  fill-opacity: .7;
+}
+
+.relief-eye { fill: #e6eaef; fill-opacity: .8; }
+.relief-line--bold { stroke-width: 2.4; stroke-opacity: .7; }

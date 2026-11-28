@@ -52,13 +52,20 @@
               <circle cx="100" cy="100" r="90" class="rim-outer"/>
               <circle cx="100" cy="100" r="86" class="rim-inner"/>
 
-              <g class="relief">
-                <!-- queue (tied hair) sits behind the head -->
-                <path class="relief-queue" d="M128 93c12 1 21 10 21 21 0 8-5 13-11 14-3 0-5-3-3-5 4-5 5-10 3-15-2-6-7-10-13-11-4-1-4-4 3-4z"/>
+              <g class="relief" transform="translate(104 98) scale(.9) translate(-104 -98)">
+                <!-- tied queue of hair falling behind the neck -->
+                <path class="relief-hair" d="M131 117c7 5 11 13 11 22 0 6-2 11-5 14 1-7 0-14-4-20-2-4-5-7-6-10z"/>
                 <!-- left-facing profile bust -->
-                <path class="relief-fill" d="M105 46C126 46 142 64 143 86C144 99 140 110 136 119C134 124 133 128 134 133C135 136 136 139 137 142L102 142C102 137 101 133 100 130C99 126 95 124 91 122C87 120 84 118 83 115C82 112 81 110 79 108C77 107 71 107 69 105C66 102 72 97 75 93C78 89 80 86 79 82C78 77 80 74 82 70C85 60 91 50 105 46Z"/>
-                <!-- hair mass over the crown -->
-                <path class="relief-hair" d="M105 46C126 46 142 64 143 86C143 93 142 99 140 105C138 92 133 80 123 72C112 63 97 61 85 67C82 69 80 72 79 76C81 66 89 52 105 46Z"/>
+                <path class="relief-fill" d="M106 45c-14 0-24 7-28 17-2 5-2 10-3 14 0 2-1 3-2 5l-6 13c-1 2 0 3 2 3l5 1c0 2-1 4 0 5 1 1 2 2 1 3-1 2-1 4 1 5-1 3-1 6 1 8 3 3 8 3 12 3 4 0 6 2 7 6 1 5 1 10 0 15l-2 10c14-3 30-3 44 0c-3-7-5-15-4-22 1-9 7-15 9-24 3-12 3-26-3-38-7-12-20-21-34-21z"/>
+                <!-- hair: swept back over the crown, rolled curl above the ear -->
+                <path class="relief-hair" d="M106 45c-14 0-24 7-28 17-1 3-2 6-2 9 6-6 14-9 22-8 9 1 15 7 18 15 2 6 6 11 12 13 5 2 8 7 8 13 0 4-1 8-3 11l1 1c2-4 5-9 6-14 3-12 3-26-3-38-7-12-20-21-31-19z"/>
+                <path class="relief-line" d="M84 60c9-6 22-6 31 1M90 54c11-4 24-2 33 6M110 50c10 2 19 9 23 18M118 80c5 2 10 6 12 12M121 92c4 2 7 6 8 11"/>
+                <!-- ribbon bow tying the queue -->
+                <path class="relief-ribbon" d="M131 114c-5-3-9-1-9 2s5 4 9 0c3 5 7 7 9 5s-2-6-9-7z"/>
+                <!-- ear, eye, brow, mouth, jaw -->
+                <path class="relief-line" d="M108 92c4-3 9 0 9 5 0 5-4 8-8 7M111 96c2 0 3 2 2 4"/>
+                <path class="relief-line" d="M82 83c3-2 6-2 8 0M80 78c4-2 9-2 12 0"/>
+                <path class="relief-line" d="M74 103c2 1 4 1 6 0M86 120c7 3 15 2 22-3"/>
               </g>
 
               <text class="legend">
@@ -89,9 +96,10 @@
                 <path id="tArcTop" d="M27 100A73 73 0 0 1 173 100" fill="none"/>
                 <path id="tArcBot" d="M32 100A68 68 0 0 0 168 100" fill="none"/>
 
-                <!-- one wing, mirrored for the other side -->
-                <g id="wing" transform="rotate(-17 104 97)">
-                  <path class="relief-fill" d="M104 86c14-7 34-10 51-4 6 2 6 9-1 11-13 4-27 6-38 10 9 1 22 3 31 8 6 3 3 10-4 9-14-2-30-2-40 2z"/>
+                <!-- one wing (viewer's left), mirrored for the other side: coverts up top, five primaries fanning out -->
+                <g id="wing">
+                  <path class="relief-fill" d="M92 84C84 74 72 66 58 62c-3-1-5 1-3 3l4 3c-4 0-6 2-4 4l5 3c-4 1-5 3-3 5l6 3c-3 1-4 3-2 5l7 3c-2 2-1 4 2 5l8 1c-1 2 0 4 3 4l9-1c3-3 4-9 2-14z"/>
+                  <path class="relief-line" d="M90 86C82 78 72 72 61 68M89 90C80 84 70 79 60 76M88 94c-8-5-16-8-25-10M88 98c-7-3-13-5-20-6M88 101c-4-1-8-2-12-2"/>
                 </g>
               </defs>
 
@@ -100,20 +108,34 @@
               <circle cx="100" cy="100" r="90" class="rim-outer"/>
               <circle cx="100" cy="100" r="86" class="rim-inner"/>
 
-              <g class="relief">
+              <g class="relief" transform="translate(100 98) scale(1.08) translate(-100 -101)">
                 <!-- wings -->
                 <use href="#wing" xlink:href="#wing"/>
                 <use href="#wing" xlink:href="#wing" transform="translate(200,0) scale(-1,1)"/>
-                <!-- tail feathers -->
-                <path class="relief-fill" d="M91 124h18l7 26c-3 4-29 4-32 0z"/>
-                <path class="relief-line" d="M100 130v18M94 131l-2 17M106 131l2 17"/>
-                <!-- body + neck + head -->
-                <path class="relief-fill" d="M94 74h12c3 17 4 32 3 52H91c-1-20 0-35 3-52z"/>
-                <ellipse class="relief-fill" cx="101" cy="63" rx="9" ry="8"/>
-                <path class="relief-fill" d="M93 60l-13 3 9 3 5 2z"/>
+                <!-- fanned tail -->
+                <path class="relief-fill" d="M93 118l-9 22c3 3 6 3 8 1 2 3 5 3 8 1 3 2 6 2 8-1 2 2 5 2 8-1l-9-22z"/>
+                <path class="relief-line" d="M96 122l-6 18M100 122v19M104 122l6 18"/>
+                <!-- olive sprigs curving up beneath the wings -->
+                <g id="sprig">
+                  <path class="relief-line relief-line--bold" d="M90 140c-12-2-21-10-25-21"/>
+                  <ellipse class="relief-fill" cx="69" cy="122" rx="4" ry="1.8" transform="rotate(-70 69 122)"/>
+                  <ellipse class="relief-fill" cx="72" cy="129" rx="4" ry="1.8" transform="rotate(-50 72 129)"/>
+                  <ellipse class="relief-fill" cx="78" cy="135" rx="4" ry="1.8" transform="rotate(-30 78 135)"/>
+                  <ellipse class="relief-fill" cx="64" cy="126" rx="4" ry="1.8" transform="rotate(20 64 126)"/>
+                  <ellipse class="relief-fill" cx="69" cy="134" rx="4" ry="1.8" transform="rotate(40 69 134)"/>
+                  <ellipse class="relief-fill" cx="77" cy="141" rx="4" ry="1.8" transform="rotate(65 77 141)"/>
+                </g>
+                <use href="#sprig" xlink:href="#sprig" transform="translate(200,0) scale(-1,1)"/>
+                <path class="relief-line relief-line--bold" d="M95 116l-3 7M105 116l3 7"/>
+                <!-- body and neck -->
+                <path class="relief-fill" d="M93 72c-4 6-6 14-6 22 0 10 3 19 7 25h12c4-6 7-15 7-25 0-8-2-16-6-22z"/>
+                <!-- head turned to the viewer's left, hooked beak -->
+                <path class="relief-fill" transform="translate(98 70) scale(.85) translate(-98 -70)" d="M107 74c1-6-2-12-8-13-4-1-8 1-10 4l-7 2c-2 1-2 3 0 3l3 0c-1 2 0 4 2 4l4-1c1 2 4 3 7 3z"/>
+                <circle class="relief-eye" cx="97.5" cy="66.5" r="1.2"/>
+                <path class="relief-line" d="M100 70c3 2 6 3 8 2M95 78c3 2 7 2 10 0"/>
                 <!-- shield on the breast -->
-                <path class="relief-shield" d="M87 90h26v16c0 11-10 17-13 19-3-2-13-8-13-19z"/>
-                <path class="relief-stripe" d="M95 98v23M100 98v25M106 98v23M87 98h26"/>
+                <path class="relief-shield" d="M90 86h20v13c0 9-7 14-10 15-3-1-10-6-10-15z"/>
+                <path class="relief-stripe" d="M94 93v17M98 93v20M102 93v20M106 93v17M90 92h20"/>
               </g>
 
               <text class="legend legend--sm">
